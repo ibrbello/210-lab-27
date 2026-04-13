@@ -10,6 +10,7 @@ int main_menu();
 void increase_friendship( map<string, tuple<int, string, string>> &);
 void decrease_friendship( map<string, tuple<int, string, string>> &);
 void search_for_villager(const map<string, tuple<int, string, string>> &);
+void display_villagers(const map<string, tuple<int, string, string>> &);
 
 int main() {
     // declarations
@@ -31,10 +32,11 @@ int main() {
         switch (choice) {
             case 1:
                 increase_friendship(villagerData);
+                display_villagers(villagerData);
                 break;
             case 2:
                 decrease_friendship(villagerData);
-                cout << "Goat deleted." << endl;
+                display_villagers(villagerData);
                 break;
             case 3:
                 // search_for_villager(villagerData);
@@ -110,10 +112,19 @@ int main_menu() {
 }
 void increase_friendship( map<string, tuple<int, string, string>> & villagers) {
     // Assuming that the task is to increment all friendship levels by 1
-    for_each(villagers.begin(), villagers.end(), [](auto& pair){ get<0>(pair.second) += 1;});
+    // Bounds checking
+    bool hasTen = any_of(villagers.begin(), villagers.end(), [](auto& pair){ return get<0>(pair.second) >= 10;});
+    if (hasTen) {
+        cout << "One of the villagers has reached maximum friendship level, so it can't be increased further. "
+        << endl;
+        return;
+    }
 
+    for_each(villagers.begin(), villagers.end(), [](auto& pair){ get<0>(pair.second) += 1;});
 }
 void decrease_friendship( map<string, tuple<int, string, string>> & villagers) {
+    // Assuming that the task is to decrease all friendship levels by 1
+    // Bounds checking
     bool hasZero = any_of(villagers.begin(), villagers.end(), [](auto& pair){ return get<0>(pair.second) <= 0;});
     if (hasZero) {
         cout << "One of the villagers has reached minimum friendship level, so it can't be decreased further. "
@@ -125,3 +136,16 @@ void decrease_friendship( map<string, tuple<int, string, string>> & villagers) {
 // void search_for_villager(  map<string, tuple<int, string, string>> & villagers) {
 
 // }
+
+void display_villagers(const map<string, tuple<int, string, string>> & villagers) {
+    cout << endl;
+    cout << "Villagers and their data (range-based for loop):" << endl;
+    for (auto pair : villagers) {
+        cout << pair.first << ": " << endl;
+        cout << "Friendship level: " <<  get<0>(pair.second) << endl;
+        cout << "Species: " <<  get<1>(pair.second) << endl;
+        cout << "Catchphrase: " <<  get<2>(pair.second) << endl;
+        cout << endl;
+    }
+    return;
+}
