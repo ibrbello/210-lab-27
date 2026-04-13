@@ -2,17 +2,20 @@
 #include <iostream>
 #include <map>
 #include <vector>
+#include <tuple>
+#include <string>
 using namespace std;
 
 int main() {
     // declarations
-    map<string, vector<string>> villagerColors;
+    // Three values: Friendship level, species, and catchphrase
+    map<string, tuple<int, string, string>> villagerColors;
 
     // insert elements into the map
     // note how the right-hand side of the assignment are the vector elements
-    villagerColors["Audie"] = {"Orange", "Yellow", "Red"};
-    villagerColors["Raymond"] = {"Black", "Gray", "White"};
-    villagerColors.insert({"Marshal", {"Blue", "White", "Black"}});
+    villagerColors["Audie"] = make_tuple(5, "Human", "Good morning!");
+    villagerColors["Raymond"] = make_tuple(9, "Cat", "Meow!");
+    villagerColors.insert({"Marshal", make_tuple(1, "Dog", "Woof!")});
 
     // access the map using a range-based for loop
     cout << "Villagers and their favorite colors (range-based for loop):" << endl;
