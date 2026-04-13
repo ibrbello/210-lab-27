@@ -7,8 +7,8 @@
 using namespace std;
 
 int main_menu();
-void increase_friendship(const map<string, tuple<int, string, string>> &);
-void decrease_friendship(const map<string, tuple<int, string, string>> &);
+void increase_friendship( map<string, tuple<int, string, string>> &);
+void decrease_friendship( map<string, tuple<int, string, string>> &);
 void search_for_villager(const map<string, tuple<int, string, string>> &);
 
 int main() {
@@ -37,7 +37,7 @@ int main() {
                 cout << "Goat deleted." << endl;
                 break;
             case 3:
-                search_for_villager(villagerData);
+                // search_for_villager(villagerData);
                 break;
             case 4:
                 cout << "Goodbye!" << endl;;
@@ -49,47 +49,47 @@ int main() {
     } while (choice != 4);
 
 
-    // access the map using a range-based for loop
-    cout << "Villagers and their data (range-based for loop):" << endl;
-    for (auto pair : villagerData) {
-        cout << pair.first << ": " << endl;
-        cout << "Friendship level: " <<  get<0>(pair.second) << endl;
-        cout << "Species: " <<  get<1>(pair.second) << endl;
-        cout << "Catchphrase: " <<  get<2>(pair.second) << endl;
-        cout << endl;
-    }
+    // // access the map using a range-based for loop
+    // cout << "Villagers and their data (range-based for loop):" << endl;
+    // for (auto pair : villagerData) {
+    //     cout << pair.first << ": " << endl;
+    //     cout << "Friendship level: " <<  get<0>(pair.second) << endl;
+    //     cout << "Species: " <<  get<1>(pair.second) << endl;
+    //     cout << "Catchphrase: " <<  get<2>(pair.second) << endl;
+    //     cout << endl;
+    // }
 
-    // access the map using iterators
-    cout << "\nVillagers and their data (iterators):" << endl;
-    for (map<string, tuple<int, string, string>>::iterator it = villagerData.begin(); 
-                                               it != villagerData.end(); ++it) {
-        cout << it->first << ": ";
-        cout << "Friendship level: " <<  get<0>(it->second) << endl;
-        cout << "Species: " <<  get<1>(it->second) << endl;
-        cout << "Catchphrase: " <<  get<2>(it->second) << endl;
-        cout << endl;
-    }
+    // // access the map using iterators
+    // cout << "\nVillagers and their data (iterators):" << endl;
+    // for (map<string, tuple<int, string, string>>::iterator it = villagerData.begin(); 
+    //                                            it != villagerData.end(); ++it) {
+    //     cout << it->first << ": ";
+    //     cout << "Friendship level: " <<  get<0>(it->second) << endl;
+    //     cout << "Species: " <<  get<1>(it->second) << endl;
+    //     cout << "Catchphrase: " <<  get<2>(it->second) << endl;
+    //     cout << endl;
+    // }
 
-    // delete an element
-    villagerData.erase("Raymond");
+    // // delete an element
+    // villagerData.erase("Raymond");
 
-    // search for an element using .find() to avoid errors
-    string searchKey = "Audie";
-    auto it = villagerData.find(searchKey);
-    if (it != villagerData.end()) {  // the iterator points to beyond the end of the map
-                                       // if searchKey is not found
-        cout << "\nFound " << searchKey << "'s data: " << endl;
-        cout << "Friendship level: " <<  get<0>(it->second) << endl;
-        cout << "Species: " <<  get<1>(it->second) << endl;
-        cout << "Catchphrase: " <<  get<2>(it->second) << endl;
-        cout << endl;
-    } else
-        cout << endl << searchKey << " not found." << endl;
+    // // search for an element using .find() to avoid errors
+    // string searchKey = "Audie";
+    // auto it = villagerData.find(searchKey);
+    // if (it != villagerData.end()) {  // the iterator points to beyond the end of the map
+    //                                    // if searchKey is not found
+    //     cout << "\nFound " << searchKey << "'s data: " << endl;
+    //     cout << "Friendship level: " <<  get<0>(it->second) << endl;
+    //     cout << "Species: " <<  get<1>(it->second) << endl;
+    //     cout << "Catchphrase: " <<  get<2>(it->second) << endl;
+    //     cout << endl;
+    // } else
+    //     cout << endl << searchKey << " not found." << endl;
 
-    // report size, clear, report size again to confirm map operations
-    cout << "\nSize before clear: " << villagerData.size() << endl;
-    villagerData.clear();
-    cout << "Size after clear: " << villagerData.size() << endl;
+    // // report size, clear, report size again to confirm map operations
+    // cout << "\nSize before clear: " << villagerData.size() << endl;
+    // villagerData.clear();
+    // cout << "Size after clear: " << villagerData.size() << endl;
 
     return 0;
 }
@@ -108,12 +108,20 @@ int main_menu() {
     return choice; 
 
 }
-void increase_friendship(const map<string, tuple<int, string, string>> &) {
+void increase_friendship( map<string, tuple<int, string, string>> & villagers) {
+    // Assuming that the task is to increment all friendship levels by 1
+    for_each(villagers.begin(), villagers.end(), [](auto& pair){ get<0>(pair.second) += 1;});
 
 }
-void decrease_friendship(const map<string, tuple<int, string, string>> &) {
-
+void decrease_friendship( map<string, tuple<int, string, string>> & villagers) {
+    bool hasZero = any_of(villagers.begin(), villagers.end(), [](auto& pair){ return get<0>(pair.second) <= 0;});
+    if (hasZero) {
+        cout << "One of the villagers has reached minimum friendship level, so it can't be decreased further. "
+        << endl;
+        return;
+    }
+    for_each(villagers.begin(), villagers.end(), [](auto& pair){ get<0>(pair.second) -= 1;});
 }
-void search_for_villager(const map<string, tuple<int, string, string>> &) {
+// void search_for_villager(  map<string, tuple<int, string, string>> & villagers) {
 
-}
+// }
