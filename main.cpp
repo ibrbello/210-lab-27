@@ -116,8 +116,8 @@ int main_menu() {
     cout << "[1] Increase Friendship" << endl;
     cout << "[2] Decrease Friendship" << endl;
     cout << "[3] Search for a Villager" << endl;
-    cout << "[4] Add for a Villager" << endl;
-    cout << "[5] Delete for a Villager" << endl;
+    cout << "[4] Add a Villager" << endl;
+    cout << "[5] Delete a Villager" << endl;
     cout << "[6] Exit" << endl;
     cout << "Choice --> ";
     cin >> choice;
@@ -168,23 +168,29 @@ void add_villager( map<string, tuple<int, string, string>> & villagers) {
     getline(cin, catchphrase);
 
     // Create tuple and assign to newVillager, then insert into the map
-    auto [fLevel, species, catchphrase] = newVillager;
+    newVillager = make_tuple(fLevel, species, catchphrase);
     villagers.insert({name, newVillager});
 
 }
 void delete_villager( map<string, tuple<int, string, string>> & villagers) {
     // Ask the user which villager to remove, then remove by value if found
+
+    // Make sure the map isn't empty
+    int size = villagers.size();
+    if (size == 0) {
+        cout << "The map is empty." << endl;
+        return;
+    }
+    
     string searchKey;
     cout << "Who do you want to delete from the map? ";
     cin >> searchKey;
     auto it = villagers.find(searchKey);
     if (it != villagers.end()) {  
-                                       
-        cout << searchKey << "has been deleted" << endl;
-
+        villagers.erase(searchKey);                               
+        cout << searchKey << "has been deleted." << endl;
     } else
         cout << endl << searchKey << " not found." << endl;
-
 }
 
 
