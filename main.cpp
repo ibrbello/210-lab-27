@@ -6,9 +6,10 @@
 #include <string>
 using namespace std;
 
-void main_menu();
-
-void ();
+int main_menu();
+void increase_friendship(const map<string, tuple<int, string, string>> &);
+void decrease_friendship(const map<string, tuple<int, string, string>> &);
+void search_for_villager(const map<string, tuple<int, string, string>> &);
 
 int main() {
     // declarations
@@ -20,6 +21,33 @@ int main() {
     villagerData["Audie"] = make_tuple(5, "Human", "Good morning!");
     villagerData["Raymond"] = make_tuple(9, "Cat", "Meow!");
     villagerData.insert({"Marshal", make_tuple(1, "Dog", "Woof!")});
+
+
+    // Main menu logic
+    int choice;
+    do {
+        choice = main_menu();
+
+        switch (choice) {
+            case 1:
+                increase_friendship(villagerData);
+                break;
+            case 2:
+                decrease_friendship(villagerData);
+                cout << "Goat deleted." << endl;
+                break;
+            case 3:
+                search_for_villager(villagerData);
+                break;
+            case 4:
+                cout << "Goodbye!" << endl;;
+                break;
+            default:
+                cout << "Invalid choice. Try again." << endl;
+        }
+
+    } while (choice != 4);
+
 
     // access the map using a range-based for loop
     cout << "Villagers and their data (range-based for loop):" << endl;
@@ -64,4 +92,28 @@ int main() {
     cout << "Size after clear: " << villagerData.size() << endl;
 
     return 0;
+}
+
+
+int main_menu() {
+    int choice;
+    cout << endl;
+    cout << "Main Menu:" << endl;
+    cout << "[1] Increase Friendship" << endl;
+    cout << "[2] Decrease Friendship" << endl;
+    cout << "[3] Search for a Villager" << endl;
+    cout << "[4] Exit" << endl;
+    cout << "Choice --> ";
+    cin >> choice;
+    return choice; 
+
+}
+void increase_friendship(const map<string, tuple<int, string, string>> &) {
+
+}
+void decrease_friendship(const map<string, tuple<int, string, string>> &) {
+
+}
+void search_for_villager(const map<string, tuple<int, string, string>> &) {
+
 }
