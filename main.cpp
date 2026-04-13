@@ -47,13 +47,21 @@ int main() {
                 search_for_villager(villagerData);
                 break;
             case 4:
+                add_villager(villagerData);
+                display_villagers(villagerData);
+                break;
+            case 5: 
+                delete_villager(villagerData);
+                display_villagers(villagerData);
+                break;
+            case 6:
                 cout << "Goodbye!" << endl;;
                 break;
             default:
                 cout << "Invalid choice. Try again." << endl;
         }
 
-    } while (choice != 4);
+    } while (choice != 6);
 
 
     // // access the map using a range-based for loop
@@ -108,7 +116,9 @@ int main_menu() {
     cout << "[1] Increase Friendship" << endl;
     cout << "[2] Decrease Friendship" << endl;
     cout << "[3] Search for a Villager" << endl;
-    cout << "[4] Exit" << endl;
+    cout << "[4] Add for a Villager" << endl;
+    cout << "[5] Delete for a Villager" << endl;
+    cout << "[6] Exit" << endl;
     cout << "Choice --> ";
     cin >> choice;
     return choice; 
@@ -141,23 +151,39 @@ void decrease_friendship( map<string, tuple<int, string, string>> & villagers) {
 }
 
 void add_villager( map<string, tuple<int, string, string>> & villagers) {
+    tuple<int, string, string> newVillager;
     cout << "Adding villager: " << endl;
     cout << "Villager name: " << endl;
     string name;
     cin >> name;
-    cout << "Villager name: " << endl;
-    string name;
-    cin >> name;
-    cout << "Villager name: " << endl;
-    string name;
-    cin >> name;
-    cout << "Villager name: " << endl;
-    string name;
-    cin >> name;
+    cout << "Friendship Level: " << endl;
+    int fLevel;
+    cin >> fLevel;
+    cout << "Species: " << endl;
+    string species;
+    cin >> species;
+    cin.ignore();
+    cout << "Catchphrase " << endl;
+    string catchphrase;
+    getline(cin, catchphrase);
 
+    // Create tuple and assign to newVillager, then insert into the map
+    auto [fLevel, species, catchphrase] = newVillager;
+    villagers.insert({name, newVillager});
 
 }
 void delete_villager( map<string, tuple<int, string, string>> & villagers) {
+    // Ask the user which villager to remove, then remove by value if found
+    string searchKey;
+    cout << "Who do you want to delete from the map? ";
+    cin >> searchKey;
+    auto it = villagers.find(searchKey);
+    if (it != villagers.end()) {  
+                                       
+        cout << searchKey << "has been deleted" << endl;
+
+    } else
+        cout << endl << searchKey << " not found." << endl;
 
 }
 
