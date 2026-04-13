@@ -10,6 +10,8 @@ int main_menu();
 // Modular implementation
 void increase_friendship( map<string, tuple<int, string, string>> &);
 void decrease_friendship( map<string, tuple<int, string, string>> &);
+void add_villager( map<string, tuple<int, string, string>> &);
+void delete_villager( map<string, tuple<int, string, string>> &);
 void search_for_villager(const map<string, tuple<int, string, string>> &);
 void display_villagers(const map<string, tuple<int, string, string>> &);
 
@@ -137,6 +139,28 @@ void decrease_friendship( map<string, tuple<int, string, string>> & villagers) {
     }
     for_each(villagers.begin(), villagers.end(), [](auto& pair){ get<0>(pair.second) -= 1;});
 }
+
+void add_villager( map<string, tuple<int, string, string>> & villagers) {
+    cout << "Adding villager: " << endl;
+    cout << "Villager name: " << endl;
+    string name;
+    cin >> name;
+    cout << "Villager name: " << endl;
+    string name;
+    cin >> name;
+    cout << "Villager name: " << endl;
+    string name;
+    cin >> name;
+    cout << "Villager name: " << endl;
+    string name;
+    cin >> name;
+
+
+}
+void delete_villager( map<string, tuple<int, string, string>> & villagers) {
+
+}
+
 
 void search_for_villager( const map<string, tuple<int, string, string>> & villagers) {
     string searchKey;
