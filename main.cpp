@@ -20,15 +20,6 @@ int main() {
     // Three values: Friendship level, species, and catchphrase
     map<string, tuple<int, string, string>> villagerData;
 
-    // insert elements into the map
-    // note how the right-hand side of the assignment are the vector elements
-    villagerData["Audie"] = make_tuple(5, "Human", "Good morning!");
-    villagerData["Raymond"] = make_tuple(9, "Cat", "Meow!");
-    villagerData.insert({"Marshal", make_tuple(1, "Dog", "Woof!")});
-
-    cout << "Original list:" << endl;
-    display_villagers(villagerData);
-
     // Main menu logic
     int choice;
     do {
@@ -62,49 +53,6 @@ int main() {
         }
 
     } while (choice != 6);
-
-
-    // // access the map using a range-based for loop
-    // cout << "Villagers and their data (range-based for loop):" << endl;
-    // for (auto pair : villagerData) {
-    //     cout << pair.first << ": " << endl;
-    //     cout << "Friendship level: " <<  get<0>(pair.second) << endl;
-    //     cout << "Species: " <<  get<1>(pair.second) << endl;
-    //     cout << "Catchphrase: " <<  get<2>(pair.second) << endl;
-    //     cout << endl;
-    // }
-
-    // // access the map using iterators
-    // cout << "\nVillagers and their data (iterators):" << endl;
-    // for (map<string, tuple<int, string, string>>::iterator it = villagerData.begin(); 
-    //                                            it != villagerData.end(); ++it) {
-    //     cout << it->first << ": ";
-    //     cout << "Friendship level: " <<  get<0>(it->second) << endl;
-    //     cout << "Species: " <<  get<1>(it->second) << endl;
-    //     cout << "Catchphrase: " <<  get<2>(it->second) << endl;
-    //     cout << endl;
-    // }
-
-    // // delete an element
-    // villagerData.erase("Raymond");
-
-    // // search for an element using .find() to avoid errors
-    // string searchKey = "Audie";
-    // auto it = villagerData.find(searchKey);
-    // if (it != villagerData.end()) {  // the iterator points to beyond the end of the map
-    //                                    // if searchKey is not found
-    //     cout << "\nFound " << searchKey << "'s data: " << endl;
-    //     cout << "Friendship level: " <<  get<0>(it->second) << endl;
-    //     cout << "Species: " <<  get<1>(it->second) << endl;
-    //     cout << "Catchphrase: " <<  get<2>(it->second) << endl;
-    //     cout << endl;
-    // } else
-    //     cout << endl << searchKey << " not found." << endl;
-
-    // // report size, clear, report size again to confirm map operations
-    // cout << "\nSize before clear: " << villagerData.size() << endl;
-    // villagerData.clear();
-    // cout << "Size after clear: " << villagerData.size() << endl;
 
     return 0;
 }
@@ -181,14 +129,14 @@ void delete_villager( map<string, tuple<int, string, string>> & villagers) {
         cout << "The map is empty." << endl;
         return;
     }
-    
+
     string searchKey;
     cout << "Who do you want to delete from the map? ";
     cin >> searchKey;
     auto it = villagers.find(searchKey);
     if (it != villagers.end()) {  
         villagers.erase(searchKey);                               
-        cout << searchKey << "has been deleted." << endl;
+        cout << searchKey << " has been deleted." << endl;
     } else
         cout << endl << searchKey << " not found." << endl;
 }
@@ -212,6 +160,13 @@ void search_for_villager( const map<string, tuple<int, string, string>> & villag
 
 void display_villagers(const map<string, tuple<int, string, string>> & villagers) {
     cout << endl;
+    // If map is empty:
+    int size = villagers.size();
+    if (size == 0) {
+        cout << "The map is empty." << endl;
+        return;
+    }
+    
     cout << "Villagers and their data (range-based for loop):" << endl;
     for (auto pair : villagers) {
         cout << pair.first << ": " << endl;
