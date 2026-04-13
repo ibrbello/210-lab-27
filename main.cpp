@@ -6,6 +6,10 @@
 #include <string>
 using namespace std;
 
+void main_menu();
+
+void ();
+
 int main() {
     // declarations
     // Three values: Friendship level, species, and catchphrase
